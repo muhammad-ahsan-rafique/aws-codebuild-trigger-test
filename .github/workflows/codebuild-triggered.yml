@@ -1,0 +1,54 @@
+name: CodeBuild Triggered Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version from S3'
+        required: true
+        type: string
+      trigger_source:
+        description: 'Source of trigger'
+        required: false
+        type: string
+        default: 'codebuild'
+
+jobs:
+  process-version:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Display trigger information
+        run: |
+          echo "==================================="
+          echo "GitHub Actions Job Started"
+          echo "==================================="
+          echo "Version: ${{ inputs.version }}"
+          echo "Trigger Source: ${{ inputs.trigger_source }}"
+          echo "Triggered at: $(date)"
+          echo "==================================="
+      
+      - name: Process version files
+        run: |
+          echo "Processing files for version: ${{ inputs.version }}"
+          echo "In a real scenario, you would:"
+          echo "  - Download files from S3"
+          echo "  - Run tests or builds"
+          echo "  - Deploy artifacts"
+          echo "  - Send notifications"
+          
+      - name: Simulate processing time
+        run: |
+          echo "Simulating processing..."
+          sleep 10
+          echo "Processing complete!"
+      
+      - name: Summary
+        run: |
+          echo "==================================="
+          echo "Job completed successfully"
+          echo "Version ${{ inputs.version }} processed"
+          echo "==================================="
